@@ -384,7 +384,7 @@ end
             vec_files = write_vtk_rectilinear(
                 joinpath(dir, "grid2d_vec"),
                 (xs, ys),
-                Pair{String, Any}["B" => (field, field, field), "step" => 5.0];
+                Pair{String, Any}["B" => (field, field, field), "step" => 5.0]
             )
             @test any(f -> endswith(f, ".vtr"), vec_files)
 
@@ -547,9 +547,11 @@ end
                 end
 
                 # HDF5 plotfile extension wrapper
-                plt_h5 = joinpath(dir, "plt_h5")
-                write_amrex_plotfile_hdf5(plt_h5, mf, geom; varnames = ["rho", "p"], time = 0.25, step = 3)
-                @test isfile(plt_h5 * ".h5") || isdir(plt_h5) || isfile(plt_h5)
+                if AMReX.has_hdf5()
+                    plt_h5 = joinpath(dir, "plt_h5")
+                    write_amrex_plotfile_hdf5(plt_h5, mf, geom; varnames = ["rho", "p"], time = 0.25, step = 3)
+                    @test isfile(plt_h5 * ".h5") || isdir(plt_h5) || isfile(plt_h5)
+                end
             end
 
             bufs = [ones(Float64, 4), fill(2.0, 4)]
