@@ -12,10 +12,10 @@ DocMeta.setdocmeta!(
 makedocs(;
     modules = [LingXiaoIO],
     authors = "Hongyang Zhou <hyzhou@umich.edu> and contributors",
-    repo = Remotes.GitHub("henry2004y", "LingXiaoIO.jl"),
+    repo = Remotes.GitHub("LingXiaoPlasma", "LingXiaoIO.jl"),
     sitename = "LingXiaoIO.jl",
     format = DocumenterVitepress.MarkdownVitepress(;
-        repo = "github.com/henry2004y/LingXiaoIO.jl",
+        repo = "github.com/LingXiaoPlasma/LingXiaoIO.jl",
         devbranch = "main",
         devurl = "dev",
         build_vitepress = get(ENV, "BUILD_VITEPRESS", "true") == "true",
@@ -36,7 +36,7 @@ makedocs(;
 )
 
 DocumenterVitepress.deploydocs(;
-    repo = "github.com/henry2004y/LingXiaoIO.jl",
+    repo = "github.com/LingXiaoPlasma/LingXiaoIO.jl",
     target = joinpath(@__DIR__, "build"),
     branch = "gh-pages",
     devbranch = "main",

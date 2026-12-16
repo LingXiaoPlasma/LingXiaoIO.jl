@@ -1,8 +1,8 @@
 # LingXiaoIO.jl
 
-[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://henry2004y.github.io/LingXiaoIO.jl/stable)
-[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://henry2004y.github.io/LingXiaoIO.jl/dev)
-[![CI](https://github.com/henry2004y/LingXiaoIO.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/henry2004y/LingXiaoIO.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://lingxiaoplasma.github.io/LingXiaoIO.jl/stable)
+[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://lingxiaoplasma.github.io/LingXiaoIO.jl/dev)
+[![CI](https://github.com/LingXiaoPlasma/LingXiaoIO.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/LingXiaoPlasma/LingXiaoIO.jl/actions/workflows/CI.yml?query=branch%3Amain)
 [![Aqua QA](https://raw.githubusercontent.com/JuliaTesting/Aqua.jl/master/badge.svg)](https://github.com/JuliaTesting/Aqua.jl)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -83,7 +83,7 @@ write_swmf_out(
 
 ## Documentation
 
-Full guides, file format specifications, extension details, and the API reference are available in the [documentation](https://henry2004y.github.io/LingXiaoIO.jl/dev).
+Full guides, file format specifications, extension details, and the API reference are available in the [documentation](https://lingxiaoplasma.github.io/LingXiaoIO.jl/dev).
 
 ## Testing
 
