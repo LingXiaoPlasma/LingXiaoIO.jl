@@ -1,3 +1,5 @@
+<img align="right" src="docs/src/assets/logo.svg" alt="LingXiaoPlasma logo" width="110">
+
 # LingXiaoIO.jl
 
 [![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://lingxiaoplasma.github.io/LingXiaoIO.jl/stable)
@@ -6,7 +8,7 @@
 [![Aqua QA](https://raw.githubusercontent.com/JuliaTesting/Aqua.jl/master/badge.svg)](https://github.com/JuliaTesting/Aqua.jl)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Shared simulation output scheduling, zero-allocation diagnostic/output callbacks, SWMF/BATSRUS `.out` ASCII & binary writers, BATSRUS `ModUserMars` crustal spherical-harmonic coefficient reader, and optional weak-dependency extensions for `AMReX`, `JLD2`, `MPI`, `WriteVTK`, and `ReadVTK` across the **LingXiaoPlasma** suite.
+Shared simulation output scheduling, zero-allocation diagnostic/output callbacks, SWMF/BATSRUS `.out` ASCII & binary writers, BATSRUS `ModUserMars` crustal spherical-harmonic coefficient reader, and optional weak-dependency extensions for `AMReX`, `JLD2`, `MPI`, `WriteVTK`, and `ReadVTK` across the **LingXiaoPlasma** (**灵鸮 / 凌霄**, *Língxiāo*) suite.
 
 ## Key Features
 

@@ -6,6 +6,9 @@ hero:
   name: "LingXiaoIO.jl"
   text: "Simulation I/O & Scheduling"
   tagline: "Zero-allocation event scheduling, diagnostic and output callbacks, SWMF/BATSRUS .out writers, crustal harmonic readers, and optional JLD2/VTK/MPI/AMReX extensions."
+  image:
+    src: /logo.svg
+    alt: LingXiaoPlasma logo
   actions:
     - theme: brand
       text: Getting Started
@@ -34,7 +37,7 @@ features:
 
 # Overview
 
-**LingXiaoIO.jl** provides the shared I/O and cadence-scheduling layer for the **LingXiaoPlasma** simulation suite. Its core module stays lightweight and pure Julia, while backend-specific formats and parallel collectives live in Julia package extensions (`ext/`) that activate automatically when you load `JLD2`, `WriteVTK`, `ReadVTK`, `MPI`, or `AMReX`.
+**LingXiaoIO.jl** provides the shared I/O and cadence-scheduling layer for the **LingXiaoPlasma** (**灵鸮 / 凌霄**, *Língxiāo*) simulation suite. Its core module stays lightweight and pure Julia, while backend-specific formats and parallel collectives live in Julia package extensions (`ext/`) that activate automatically when you load `JLD2`, `WriteVTK`, `ReadVTK`, `MPI`, or `AMReX`.
 
 ## Quick Example
 
