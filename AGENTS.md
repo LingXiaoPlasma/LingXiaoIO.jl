@@ -10,10 +10,10 @@ See [README.md](./README.md) for the overview of `LingXiaoIO.jl` (shared output 
 - Respect manual user edits to code you wrote; explain concerns and ask before reintroducing modified or deleted code.
 
 # Dependencies and environments
-- Never edit `Manifest.toml` manually. Manage dependencies with `Pkg.add` and `Pkg.rm`; edit [Project.toml](./Project.toml) directly only for `[compat]` (minimum supported Julia version is `1.11`).
+- Never edit `Manifest.toml` manually. Manage dependencies with `Pkg.add` and `Pkg.rm`; edit [Project.toml](./Project.toml) directly only for `[compat]` (minimum supported Julia version is `1.13`).
 - Keep core `[deps]` minimal (`LingXiaoBase`, `PrecompileTools`, `Printf`) and keep backend format/parallel packages (`AMReX`, `JLD2`, `MPI`, `ReadVTK`, `WriteVTK`) in `[weakdeps]` + `ext/`.
 
 # Testing and docs
 - Full test suite (`LingXiaoTest.run_hygiene_checks`, `EventSchedule`/`CallbackSet` inference & `0 B` checks, SWMF `.out` round-trips, `JLD2`/`VTK`/`AMReX`/`MPI` extensions, and crustal reader): `julia --project=. -e 'using Pkg; Pkg.test()'`
-- Wrap warmup + `@allocated` checks in helper functions (as in [test/runtests.jl](./test/runtests.jl)) to avoid top-level/`@testset` boxing on Julia 1.11.
+- Wrap warmup + `@allocated` checks in helper functions (as in [test/runtests.jl](./test/runtests.jl)) to avoid top-level/`@testset` boxing.
 - Build documentation locally (`checkdocs = :exports`, `warnonly = false`): `julia --project=docs -e 'using Pkg; Pkg.instantiate(); include("docs/make.jl")'`

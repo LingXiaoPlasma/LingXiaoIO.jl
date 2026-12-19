@@ -11,4 +11,4 @@ LingXiaoIO = {path = ".."}
 Documenter = "1"
 DocumenterVitepress = "0.3"
 LingXiaoBase = "0.1"
-julia = "1.11"
+julia = "1.13"

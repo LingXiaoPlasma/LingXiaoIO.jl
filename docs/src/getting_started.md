@@ -13,7 +13,7 @@
 
 ## Installation
 
-`LingXiaoIO.jl` requires Julia `1.11` or newer:
+`LingXiaoIO.jl` requires Julia `1.13` or newer:
 
 ```julia
 using Pkg
