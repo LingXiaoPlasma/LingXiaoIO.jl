@@ -68,3 +68,35 @@ true
 - `should_trigger!` is `@inline`, `@inferred`, and allocates `0 B` on the heap.
 - `CallbackSet` stores callbacks in a concrete `Tuple` and recurses with `first`/`Base.tail`, avoiding heterogeneous `Vector{AbstractCallback}` boxing so non-triggering `run_callbacks!(cs, sim)` calls allocate `0 B`.
 - `write_swmf_out` preformats 1D/2D/3D coordinate axes once per call and streams rows or binary records through reusable buffers, supporting contiguous `Array`s, `AbstractRange` coordinates, and strided `SubArray` slices without full-grid temporary copies.
+
+## Writing a 2D SWMF `.out` Snapshot
+
+```jldoctest getting_started_2d
+julia> using LingXiaoIO
+
+julia> mktempdir() do dir
+           xs = 0.5:1.0:3.5
+           ys = 0.5:1.0:2.5
+           rho = [Float64(i + j) for i in 1:4, j in 1:3]
+           out_path = joinpath(dir, "snapshot.out")
+           write_swmf_out(
+               out_path,
+               (xs, ys),
+               ["rho" => rho];
+               step = 10,
+               time = 0.5,
+               params = ["gamma" => 5 / 3],
+               format = :real4,
+           )
+           isfile(out_path)
+       end
+true
+```
+
+## Testing
+
+Run the full unit, hygiene (`Aqua.jl` and `ExplicitImports.jl`), type-inference, `0 B` allocation regression, `Batsrus.jl` round-trip, crustal reader, and extension test suite:
+
+```bash
+julia --project=LingXiaoIO.jl -e 'using Pkg; Pkg.test()'
+```

@@ -21,10 +21,10 @@ Shared simulation output scheduling, zero-allocation diagnostic/output callbacks
 | Extension | Trigger Package | Exported Functions |
 |---|---|---|
 | `LingXiaoIOJLD2Ext` | `JLD2` | `save_checkpoint`, `load_checkpoint` |
-| `LingXiaoIOVTKExt` | `WriteVTK` | `write_vtk_rectilinear` |
+| `LingXiaoIOVTKExt` | `WriteVTK` | `write_vtk_rectilinear`, `write_pvtr_rectilinear`, `paraview_collection` |
 | `LingXiaoIOReadVTKExt` | `ReadVTK` | `read_vtk_rectilinear` |
 | `LingXiaoIOMPIExt` | `MPI` | `mpi_reduce_swmf_arrays!` |
-| `LingXiaoIOAMReXExt` | `AMReX` | `write_amrex_plotfile`, `write_amrex_swmf_out` |
+| `LingXiaoIOAMReXExt` | `AMReX` | `write_amrex_plotfile`, `write_amrex_plotfile_hdf5`, `write_amrex_swmf_out`, `save_amr_hierarchy`, `restore_amr_hierarchy!`, `write_level_mfs!`, `read_level_mfs!` |
 
 ## Installation
 
@@ -40,60 +40,9 @@ using Pkg
 Pkg.develop(path = "/path/to/LingXiaoIO.jl")
 ```
 
-## Quick Start
-
-### 1. Scheduling & Callbacks
-
-```julia
-using LingXiaoBase
-using LingXiaoIO
-
-struct DemoSim <: LingXiaoBase.AbstractPlasmaSimulation
-    step::Int
-    time::Float64
-end
-
-cb_sum = SummaryCallback(s -> println("step = ", s.step, ", t = ", s.time); schedule = EventSchedule(; dn = 10))
-cb_out = VTKCallback((s, prefix) -> println("write ", prefix, "_", s.step); prefix = "run", schedule = EventSchedule(; dt = 0.5))
-callbacks = CallbackSet(cb_sum, cb_out)
-
-sim = DemoSim(10, 0.5)
-initialize_callbacks!(callbacks, sim)
-run_callbacks!(callbacks, sim)
-finalize_callbacks!(callbacks, sim)
-```
-
-### 2. Writing a 2D SWMF `.out` Snapshot
-
-```julia
-using LingXiaoIO
-
-xs = 0.5:1.0:3.5
-ys = 0.5:1.0:2.5
-rho = [Float64(i + j) for i in 1:4, j in 1:3]
-
-write_swmf_out(
-    "out/snapshot.out",
-    (xs, ys),
-    ["rho" => rho];
-    step = 10,
-    time = 0.5,
-    params = ["gamma" => 5 / 3],
-    format = :real4,
-)
-```
-
 ## Documentation
 
-Full guides, file format specifications, extension details, and the API reference are available in the [documentation](https://lingxiaoplasma.github.io/LingXiaoIO.jl/dev).
-
-## Testing
-
-Run the full unit, hygiene (`Aqua.jl` and `ExplicitImports.jl`), type-inference, `0 B` allocation regression, `Batsrus.jl` round-trip, and extension test suite:
-
-```bash
-julia --project=LingXiaoIO.jl -e 'using Pkg; Pkg.test()'
-```
+Quick-start examples, testing instructions, file format specifications, extension details, and the API reference are available in the [documentation](https://lingxiaoplasma.github.io/LingXiaoIO.jl/dev).
 
 ## License
 
