@@ -517,18 +517,10 @@ end
 
                 # AMR hierarchy save/restore + VisMF level helpers
                 amr = AMReX.AmrCore(rb, (4, 4, 2); max_level = 1, blocking_factor = (2, 2, 2), max_grid_size = (2, 2, 2))
-                AMReX.on_error_est!(amr) do _lev, tags, _t
-                    AMReX.each_fab(tags) do _, bx, tarr
-                        rx, ry, rz = AMReX.bounds(bx)
-                        for k in rz, j in ry, i in rx
-                            if i <= 1 && j <= 1
-                                tarr[i, j, k, 1] = Int8(AMReX.TagSet)
-                            end
-                        end
-                    end
-                end
+                AMReX.add_tag_box!(amr, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0; lev = 0)
                 AMReX.init_from_scratch!(amr, 0.0)
                 nlev = Int(AMReX.finest_level(amr)) + 1
+                @test nlev == 2
                 mfs_src = [AMReX.MultiFab(AMReX.box_array(amr, Int32(l)), AMReX.dist_map(amr, Int32(l)), 2, 0) for l in 0:(nlev - 1)]
                 for (l, lmf) in enumerate(mfs_src)
                     AMReX.set_val!(lmf, Float64(10 * l))
