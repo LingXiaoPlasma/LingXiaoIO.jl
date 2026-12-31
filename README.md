@@ -5,6 +5,7 @@
 [![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://lingxiaoplasma.github.io/LingXiaoIO.jl/stable)
 [![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://lingxiaoplasma.github.io/LingXiaoIO.jl/dev)
 [![CI](https://github.com/LingXiaoPlasma/LingXiaoIO.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/LingXiaoPlasma/LingXiaoIO.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![Coverage](https://codecov.io/gh/LingXiaoPlasma/LingXiaoIO.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/LingXiaoPlasma/LingXiaoIO.jl)
 [![Aqua QA](https://raw.githubusercontent.com/JuliaTesting/Aqua.jl/master/badge.svg)](https://github.com/JuliaTesting/Aqua.jl)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -38,6 +39,41 @@ Or for local development inside the `LingXiaoPlasma` workspace:
 ```julia
 using Pkg
 Pkg.develop(path = "/path/to/LingXiaoIO.jl")
+```
+
+## Usage
+
+```julia
+using LingXiaoBase, LingXiaoIO
+
+struct DemoSim <: LingXiaoBase.AbstractPlasmaSimulation
+    step::Int
+    time::Float64
+end
+
+xs = 0.5:1.0:3.5
+rho = Float64[1, 2, 3, 4]
+
+callbacks = CallbackSet(
+    SummaryCallback(
+        s -> @info "step=$(s.step) t=$(s.time)";
+        schedule = EventSchedule(; dn = 5),
+    ),
+    VTKCallback(
+        (s, prefix) -> write_swmf_out(
+            "$(prefix)_$(s.step).out",
+            (xs,),
+            ["rho" => rho];
+            step = s.step,
+            time = s.time,
+            format = :real4,
+        );
+        prefix = "snap",
+        schedule = EventSchedule(; dt = 0.5),
+    ),
+)
+
+run_callbacks!(callbacks, DemoSim(0, 0.0))
 ```
 
 ## Documentation
